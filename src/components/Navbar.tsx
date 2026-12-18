@@ -33,7 +33,7 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
     <header
       className={`fixed top-0 inset-x-0 z-40 transition-colors duration-300 ${
         scrolled || mobileOpen
-          ? 'bg-[#0A0A0B]/90 backdrop-blur-xl border-b border-white/[0.08]'
+          ? 'bg-[#0A0A0B]/95 backdrop-blur-xl border-b border-white/[0.08]'
           : 'bg-gradient-to-b from-[#0A0A0B]/85 to-transparent border-b border-transparent'
       }`}
     >

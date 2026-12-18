@@ -35,7 +35,7 @@ export function ContactsSection({ onOpenBooking }: ContactsSectionProps) {
         </div>
 
         <div className="grid lg:grid-cols-12 gap-6 items-stretch">
-          <div className="lg:col-span-5 flex flex-col gap-4">
+          <div className="lg:col-span-5 flex flex-col gap-4 relative z-10">
             {siteConfig.branches.map((branch) => {
               const isSelected = branch.id === activeBranch.id;
               const status = getBranchStatus(branch.openTime, branch.closeTime);
@@ -168,41 +168,160 @@ export function ContactsSection({ onOpenBooking }: ContactsSectionProps) {
                 viewBox="0 0 700 420"
                 className="w-full flex-1 min-h-[320px] object-cover"
                 role="img"
-                aria-label={`Схема проезда к техцентру в городе ${siteConfig.brand.city}`}
+                aria-label={`Схема проезда к автосервису ${activeBranch.name}: ${siteConfig.brand.city}, ${activeBranch.address}`}
               >
+                <defs>
+                  <pattern id="map-grid" width="35" height="35" patternUnits="userSpaceOnUse">
+                    <path
+                      d="M 35 0 L 0 0 0 35"
+                      fill="none"
+                      stroke="rgba(255,255,255,0.035)"
+                      strokeWidth="1"
+                    />
+                  </pattern>
+                </defs>
                 <rect width="700" height="420" fill="#131316" />
+                <rect width="700" height="420" fill="url(#map-grid)" />
 
-                {/* Minimalist City River & Road Arterials */}
+                {/* District Massifs (Vostochny MZhK blocks) */}
+                <rect x="250" y="95" width="90" height="62" rx="8" fill="#18191E" />
+                <rect x="385" y="90" width="110" height="68" rx="8" fill="#18191E" />
+                <rect x="260" y="235" width="105" height="72" rx="8" fill="#18191E" />
+                <rect x="405" y="240" width="95" height="76" rx="8" fill="#18191E" />
+
+                {/* Secondary streets */}
                 <path
-                  d="M -20 190 C 180 155, 420 230, 720 175"
+                  d="M 110 265 L 540 225 L 705 215"
                   fill="none"
-                  stroke="#1A1D24"
-                  strokeWidth="26"
-                />
-                <path
-                  d="M 90 -10 L 245 120 L 380 215 L 455 270 L 630 430"
-                  fill="none"
-                  stroke="rgba(255,255,255,0.09)"
-                  strokeWidth="3.5"
-                />
-                <path
-                  d="M 0 115 L 245 120 L 560 95 L 710 110"
-                  fill="none"
-                  stroke="rgba(255,255,255,0.08)"
-                  strokeWidth="2.5"
-                />
-                <path
-                  d="M 140 310 L 455 270 L 690 250"
-                  fill="none"
-                  stroke="rgba(255,255,255,0.08)"
-                  strokeWidth="2.5"
-                />
-                <path
-                  d="M 320 0 L 295 420"
-                  fill="none"
-                  stroke="rgba(255,255,255,0.05)"
+                  stroke="rgba(255,255,255,0.06)"
                   strokeWidth="2"
                 />
+                <path
+                  d="M 520 0 L 535 190 L 585 420"
+                  fill="none"
+                  stroke="rgba(255,255,255,0.07)"
+                  strokeWidth="2.5"
+                />
+
+                {/* Major arterials: ul. Borisa Bogatkova, ul. Volochaevskaya, ul. Lazurnaya */}
+                <path
+                  d="M -10 155 Q 150 170 230 185 T 710 165"
+                  fill="none"
+                  stroke="rgba(255,255,255,0.12)"
+                  strokeWidth="5"
+                />
+                <path
+                  d="M 215 -10 L 228 185 L 245 430"
+                  fill="none"
+                  stroke="rgba(255,255,255,0.11)"
+                  strokeWidth="4.5"
+                />
+                <path
+                  d="M 228 185 Q 295 205 355 205 T 555 182"
+                  fill="none"
+                  stroke="var(--accent)"
+                  strokeOpacity="0.45"
+                  strokeWidth="3.5"
+                />
+
+                {/* Street & Area Labels */}
+                <text
+                  x="38"
+                  y="142"
+                  fill="#7E808A"
+                  fontSize="10"
+                  fontWeight="500"
+                  fontFamily="Manrope, sans-serif"
+                >
+                  ул. Бориса Богаткова
+                </text>
+                <text
+                  x="130"
+                  y="85"
+                  fill="#7E808A"
+                  fontSize="10"
+                  fontWeight="500"
+                  fontFamily="Manrope, sans-serif"
+                >
+                  ул. Волочаевская
+                </text>
+                <text
+                  x="275"
+                  y="222"
+                  fill="#B4B6C0"
+                  fontSize="10.5"
+                  fontWeight="600"
+                  fontFamily="Manrope, sans-serif"
+                >
+                  ул. Лазурная
+                </text>
+                <text
+                  x="536"
+                  y="285"
+                  fill="#7E808A"
+                  fontSize="10"
+                  fontWeight="500"
+                  fontFamily="Manrope, sans-serif"
+                >
+                  ул. Высоцкого
+                </text>
+                <text
+                  x="396"
+                  y="128"
+                  fill="#5C5E66"
+                  fontSize="10.5"
+                  fontWeight="600"
+                  letterSpacing="0.06em"
+                  fontFamily="Manrope, sans-serif"
+                >
+                  ВОСТОЧНЫЙ МЖК
+                </text>
+
+                {/* Metro Landmark: Zolotaya Niva */}
+                <g transform="translate(28, 174)">
+                  <rect
+                    width="134"
+                    height="26"
+                    rx="13"
+                    fill="#0A0A0B"
+                    stroke="rgba(255,255,255,0.16)"
+                  />
+                  <circle cx="15" cy="13" r="6" fill="var(--accent)" />
+                  <text
+                    x="11.5"
+                    y="16.5"
+                    fill="#FFFFFF"
+                    fontSize="8.5"
+                    fontWeight="700"
+                    fontFamily="Manrope, sans-serif"
+                  >
+                    М
+                  </text>
+                  <text
+                    x="27"
+                    y="16.5"
+                    fill="#E4E5EA"
+                    fontSize="10"
+                    fontWeight="500"
+                    fontFamily="Manrope, sans-serif"
+                  >
+                    Золотая Нива
+                  </text>
+                </g>
+
+                {/* Bus Stop Landmark: Lazurnaya (160 m) */}
+                <g transform="translate(274, 187)">
+                  <circle cx="0" cy="0" r="4" fill="#9A9CA6" stroke="#0A0A0B" strokeWidth="1.5" />
+                  <text
+                    x="-28"
+                    y="-10"
+                    fill="#9A9CA6"
+                    fontSize="9.5"
+                    fontFamily="Manrope, sans-serif"
+                  >
+                    ост. Лазурная · 160 м
+                  </text>
+                </g>
 
                 {siteConfig.branches.length > 1 && (
                   <line
@@ -227,10 +346,10 @@ export function ContactsSection({ onOpenBooking }: ContactsSectionProps) {
                     >
                       {isSelected && (
                         <circle
-                          r="24"
+                          r="26"
                           fill="var(--accent-soft)"
                           stroke="var(--accent)"
-                          strokeOpacity="0.45"
+                          strokeOpacity="0.5"
                           strokeWidth="1.5"
                         />
                       )}
@@ -238,21 +357,21 @@ export function ContactsSection({ onOpenBooking }: ContactsSectionProps) {
                         r={isSelected ? '10' : '7.5'}
                         fill={isSelected ? 'var(--accent)' : '#24252B'}
                         stroke="#F7F7F8"
-                        strokeWidth="2"
+                        strokeWidth="2.5"
                       />
-                      <g transform="translate(16, -18)">
+                      <g transform="translate(18, -21)">
                         <rect
-                          width="176"
-                          height="38"
+                          width="180"
+                          height="42"
                           rx="10"
                           fill="#0A0A0B"
-                          stroke={isSelected ? 'var(--accent)' : 'rgba(255,255,255,0.12)'}
+                          stroke={isSelected ? 'var(--accent)' : 'rgba(255,255,255,0.15)'}
                         />
                         <text
                           x="12"
-                          y="16"
+                          y="17"
                           fill="#F7F7F8"
-                          fontSize="11"
+                          fontSize="11.5"
                           fontWeight="600"
                           fontFamily="Manrope, sans-serif"
                         >
@@ -260,7 +379,7 @@ export function ContactsSection({ onOpenBooking }: ContactsSectionProps) {
                         </text>
                         <text
                           x="12"
-                          y="30"
+                          y="32"
                           fill="#9A9CA6"
                           fontSize="10"
                           fontFamily="Manrope, sans-serif"

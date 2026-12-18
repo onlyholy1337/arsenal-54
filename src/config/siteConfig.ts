@@ -27,20 +27,6 @@ export const siteConfig: SiteConfig = {
 
   heroSystems: [
     {
-      id: 'suspension',
-      tabLabel: 'Ходовая и ТО',
-      backdropWord: 'ХОДОВАЯ',
-      headline: 'Точная диагностика ходовой и замена масла без лишних работ.',
-      subheadline:
-        'Проверяем подвеску и тормоза по факту, меняем только изношенные узлы и показываем каждый этап ремонта на фото и видео.',
-      image: './images/hero-suspension.jpg',
-      imageAlt: 'Тормозной диск, суппорт и подвеска автомобиля на подъёмнике в СТО Арсенал 54',
-      serviceTag: 'Диагностика ходовой',
-      hotspotTitle: 'Диагностика ходовой и замена масла',
-      hotspotMeta: 'от 40 минут · от 1 000 ₽',
-      hotspotPos: { top: '42%', right: '14%' },
-    },
-    {
       id: 'engine',
       tabLabel: 'Двигатель и ЭБУ',
       backdropWord: 'ДВИГАТЕЛЬ',
@@ -53,6 +39,20 @@ export const siteConfig: SiteConfig = {
       hotspotTitle: 'Ремонт ДВС и сканер ЭБУ',
       hotspotMeta: 'Компьютерная диагностика · от 1 200 ₽',
       hotspotPos: { top: '38%', right: '16%' },
+    },
+    {
+      id: 'suspension',
+      tabLabel: 'Ходовая и ТО',
+      backdropWord: 'ХОДОВАЯ',
+      headline: 'Точная диагностика ходовой и замена масла без лишних работ.',
+      subheadline:
+        'Проверяем подвеску и тормоза по факту, меняем только изношенные узлы и показываем каждый этап ремонта на фото и видео.',
+      image: './images/hero-suspension.jpg',
+      imageAlt: 'Тормозной диск, суппорт и подвеска автомобиля на подъёмнике в СТО Арсенал 54',
+      serviceTag: 'Диагностика ходовой',
+      hotspotTitle: 'Диагностика ходовой и замена масла',
+      hotspotMeta: 'от 40 минут · от 1 000 ₽',
+      hotspotPos: { top: '42%', right: '14%' },
     },
     {
       id: 'body',
@@ -706,9 +706,8 @@ export const siteConfig: SiteConfig = {
       secondaryPhoneHref: 'tel:+79231222028',
       yandexMapsUrl: 'https://yandex.ru/maps/?ll=83.006927%2C55.033161&z=16&pt=83.006927,55.033161',
       twoGisUrl: 'https://2gis.ru/novosibirsk/firm/70000001116410657',
-      yandexMapEmbedUrl:
-        'https://yandex.ru/map-widget/v1/?ll=83.006927%2C55.033161&z=16&pt=83.006927,55.033161,pm2rdm',
-      svgCoords: { x: 350, y: 210 },
+      yandexMapEmbedUrl: '',
+      svgCoords: { x: 355, y: 205 },
     },
   ],
 
